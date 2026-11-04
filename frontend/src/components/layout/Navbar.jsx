@@ -21,6 +21,39 @@ export default function Navbar({ isPublic = false }) {
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [notifOpen, setNotifOpen] = useState(false)
+  const [notifications, setNotifications] = useState([
+    {
+      id: 1,
+      title: 'Hydration Target',
+      desc: 'Drink 500ml water to keep metabolic rate elevated.',
+      time: '1h ago',
+      type: 'WATER',
+      unread: true
+    },
+    {
+      id: 2,
+      title: 'Meal Macro Tracking',
+      desc: 'Log your dinner protein to stay on track for your goal.',
+      time: '2h ago',
+      type: 'MEAL',
+      unread: true
+    },
+    {
+      id: 3,
+      title: 'Workout Schedule',
+      desc: 'Scheduled Push Routine ready for today.',
+      time: 'Today',
+      type: 'WORKOUT',
+      unread: false
+    }
+  ])
+
+  const unreadCount = notifications.filter(n => n.unread).length
+
+  const markAllRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, unread: false })))
+  }
 
   const handleLogout = () => {
     logout()
@@ -60,6 +93,71 @@ export default function Navbar({ isPublic = false }) {
 
             {user ? (
               <div className="flex items-center space-x-3">
+                {/* Notification Bell */}
+                <div className="relative">
+                  <button
+                    onClick={() => {
+                      setNotifOpen(!notifOpen)
+                      setDropdownOpen(false)
+                    }}
+                    className="p-2 rounded-lg bg-charcoal/60 hover:bg-charcoal text-gray-300 hover:text-white transition-colors relative"
+                    title="Notifications & Reminders"
+                  >
+                    <Bell className="w-5 h-5" />
+                    {unreadCount > 0 && (
+                      <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-[10px] font-black flex items-center justify-center text-white ring-2 ring-dark animate-pulse">
+                        {unreadCount}
+                      </span>
+                    )}
+                  </button>
+
+                  {/* Notifications Dropdown */}
+                  {notifOpen && (
+                    <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-charcoal border border-charcoal-light shadow-2xl py-3 text-sm z-50 animate-fadeIn">
+                      <div className="px-4 pb-2 border-b border-charcoal-light/60 flex items-center justify-between">
+                        <span className="font-extrabold text-white text-xs tracking-wider uppercase">
+                          Reminders & Alerts
+                        </span>
+                        {unreadCount > 0 && (
+                          <button
+                            onClick={markAllRead}
+                            className="text-[11px] text-primary hover:underline font-bold"
+                          >
+                            Mark all read
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="max-h-64 overflow-y-auto custom-scrollbar divide-y divide-charcoal-light/40">
+                        {notifications.map((n) => (
+                          <div
+                            key={n.id}
+                            className={`p-3 text-xs transition-colors hover:bg-white/5 ${
+                              n.unread ? 'bg-primary/5' : ''
+                            }`}
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="font-bold text-white">{n.title}</span>
+                              <span className="text-[10px] text-gray-500">{n.time}</span>
+                            </div>
+                            <p className="text-gray-300 text-[11px] leading-relaxed">{n.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="px-4 pt-2 border-t border-charcoal-light/40 text-center">
+                        <Link
+                          to="/settings"
+                          onClick={() => setNotifOpen(false)}
+                          className="text-[11px] text-gray-400 hover:text-white transition-colors"
+                        >
+                          Configure Reminder Preferences &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 {/* User menu */}
                 <div className="relative">
                   <button
