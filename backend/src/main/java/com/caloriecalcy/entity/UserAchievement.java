@@ -1,0 +1,36 @@
+package com.caloriecalcy.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "user_achievements", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"user_id", "achievement_id"})
+})
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserAchievement {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private User user;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "achievement_id", nullable = false)
+    private Achievement achievement;
+
+    @CreationTimestamp
+    @Column(updatable = false)
+    private LocalDateTime unlockedAt;
+}
