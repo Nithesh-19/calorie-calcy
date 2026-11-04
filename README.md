@@ -231,7 +231,7 @@ Frontend will start on `http://localhost:5173`. Open in your browser!
 cd backend
 mvnw.cmd test
 ```
-All 14 unit tests for authentication, password hashing, progress photos, and metabolic calculations run and pass cleanly.
+All 22 unit tests for authentication, password hashing, progress photos, food tracking, diet plan generation, push splits, and metabolic calculations run and pass cleanly.
 
 ---
 
