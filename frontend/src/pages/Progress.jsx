@@ -107,7 +107,7 @@ export default function Progress() {
       await fitnessService.logWeight(weightForm)
       addToast({ type: 'success', message: 'Weight entry recorded!' })
       setWeightModal(false)
-      loadData()
+      await loadData()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to save weight' })
     }
@@ -119,7 +119,7 @@ export default function Progress() {
       await fitnessService.logMeasurement(measureForm)
       addToast({ type: 'success', message: 'Body measurement recorded!' })
       setMeasureModal(false)
-      loadData()
+      await loadData()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to save measurement' })
     }

@@ -79,7 +79,7 @@ export default function StepTracker() {
       setTodayLog(res)
       setStepInput(val.toString())
       addToast({ type: 'success', message: `${val.toLocaleString()} steps logged!` })
-      loadData(selectedDate)
+      await loadData(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to save steps' })
     }

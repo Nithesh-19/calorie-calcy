@@ -8,9 +8,21 @@ let toastId = 0
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([])
 
-  const addToast = useCallback((message, type = 'info', duration = 4000) => {
+  const addToast = useCallback((messageOrOptions, type = 'info', duration = 4000) => {
     const id = ++toastId
-    setToasts(prev => [...prev, { id, message, type, duration }])
+    let messageText = ''
+    let toastType = type
+    let toastDuration = duration
+
+    if (typeof messageOrOptions === 'object' && messageOrOptions !== null) {
+      messageText = messageOrOptions.message || messageOrOptions.text || messageOrOptions.title || String(messageOrOptions)
+      toastType = messageOrOptions.type || type || 'info'
+      toastDuration = messageOrOptions.duration || duration
+    } else {
+      messageText = String(messageOrOptions ?? '')
+    }
+
+    setToasts(prev => [...prev, { id, message: messageText, type: toastType, duration: toastDuration }])
     return id
   }, [])
 

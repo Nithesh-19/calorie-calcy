@@ -44,7 +44,7 @@ export default function WaterTracker() {
         logDate: selectedDate
       })
       addToast({ type: 'success', message: `+${amount}ml logged!` })
-      loadData(selectedDate)
+      await loadData(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to log water' })
     }
@@ -137,7 +137,7 @@ export default function WaterTracker() {
                   <Droplets className="w-4 h-4 text-cyan-400" />
                   <div>
                     <p className="text-sm font-bold text-white">+{log.amountMl} ml</p>
-                    <p className="text-[10px] text-gray-500">{log.logTime ? log.logTime.substring(0, 5) : 'Logged'}</p>
+                    <p className="text-[10px] text-gray-500">{typeof log.logTime === 'string' ? log.logTime.substring(0, 5) : (log.logTime ? String(log.logTime) : 'Logged')}</p>
                   </div>
                 </div>
                 <CheckCircle2 className="w-4 h-4 text-cyan-400" />

@@ -22,11 +22,11 @@ const authService = {
   },
 
   updateProfile: async (data) => {
-    return api.put('/auth/profile', data)
+    return api.put('/profile', data)
   },
 
   changePassword: async (data) => {
-    return api.put('/auth/change-password', data)
+    return api.post('/settings/change-password', data)
   },
 }
 

@@ -57,7 +57,7 @@ export default function SleepTracker() {
         notes: form.notes
       })
       addToast({ type: 'success', message: 'Sleep session recorded!' })
-      loadData()
+      await loadData()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to record sleep' })
     }

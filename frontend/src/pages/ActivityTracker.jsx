@@ -70,7 +70,7 @@ export default function ActivityTracker() {
       })
       addToast({ type: 'success', message: 'Activity logged successfully!' })
       setModalOpen(false)
-      loadActivities(selectedDate)
+      await loadActivities(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to record activity' })
     }

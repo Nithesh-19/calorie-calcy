@@ -35,25 +35,30 @@ export default function Toast({ message, type = 'info', duration = 4000, onClose
     return () => clearTimeout(timer)
   }, [duration, onClose])
 
-  const Icon = icons[type]
+  const safeType = icons[type] ? type : 'info'
+  const Icon = icons[safeType]
 
   const handleClose = () => {
     setIsExiting(true)
     setTimeout(onClose, 300)
   }
 
+  const displayMessage = typeof message === 'string'
+    ? message
+    : (message?.message || message?.text || (typeof message === 'object' ? JSON.stringify(message) : String(message ?? '')))
+
   return (
     <div
       className={clsx(
         'pointer-events-auto flex items-start gap-3 p-4 rounded-xl border backdrop-blur-lg shadow-lg transition-all duration-300',
-        styles[type],
+        styles[safeType],
         isExiting
           ? 'opacity-0 translate-x-full'
           : 'opacity-100 translate-x-0 animate-slide-in-right'
       )}
     >
-      <Icon className={clsx('w-5 h-5 mt-0.5 flex-shrink-0', iconColors[type])} />
-      <p className="text-sm flex-1">{message}</p>
+      <Icon className={clsx('w-5 h-5 mt-0.5 flex-shrink-0', iconColors[safeType])} />
+      <p className="text-sm flex-1 leading-snug">{displayMessage}</p>
       <button
         onClick={handleClose}
         className="flex-shrink-0 p-0.5 hover:bg-white/10 rounded transition-colors"

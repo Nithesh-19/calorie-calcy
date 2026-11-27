@@ -74,7 +74,7 @@ export default function WorkoutPlanner() {
       setGenerating(true)
       const w = await fitnessService.generateWorkout(split)
       addToast({ type: 'success', message: `${w.name} generated!` })
-      loadWorkouts()
+      await loadWorkouts()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to generate workout' })
     } finally {
@@ -86,7 +86,7 @@ export default function WorkoutPlanner() {
     try {
       await fitnessService.completeWorkout(id)
       addToast({ type: 'success', message: 'Workout completed! Great job champion!' })
-      loadWorkouts()
+      await loadWorkouts()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to complete workout' })
     }
@@ -108,7 +108,7 @@ export default function WorkoutPlanner() {
       await fitnessService.createWorkout(customWorkout)
       addToast({ type: 'success', message: 'Custom workout scheduled!' })
       setNewModalOpen(false)
-      loadWorkouts()
+      await loadWorkouts()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to create workout' })
     }

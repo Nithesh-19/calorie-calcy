@@ -75,7 +75,7 @@ export default function Dashboard() {
         logDate: selectedDate,
       })
       addToast({ type: 'success', message: `+${amount}ml water logged!` })
-      loadDashboard(selectedDate)
+      await loadDashboard(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to log water' })
     } finally {
@@ -95,7 +95,7 @@ export default function Dashboard() {
       })
       addToast({ type: 'success', message: `${sugg.title} logged! Updated burned calories.` })
       setOverloadModalOpen(false)
-      loadDashboard(selectedDate)
+      await loadDashboard(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to log suggested activity' })
     }
@@ -506,7 +506,7 @@ export default function Dashboard() {
                 <div>
                   <div className="flex items-center justify-between text-[10px] text-primary font-bold uppercase tracking-wider mb-1">
                     <span>{meal.mealCategory?.replace('_', ' ')}</span>
-                    <span className="text-gray-400 font-normal">{meal.time ? meal.time.substring(0, 5) : ''}</span>
+                    <span className="text-gray-400 font-normal">{typeof meal.time === 'string' ? meal.time.substring(0, 5) : String(meal.time || '')}</span>
                   </div>
                   <p className="text-xs font-bold text-white truncate">{meal.foodName}</p>
                   <p className="text-[10px] text-gray-400">{meal.quantity} {meal.unit}</p>

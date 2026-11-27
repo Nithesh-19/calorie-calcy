@@ -110,7 +110,7 @@ export default function FoodTracker() {
       addToast({ type: 'success', message: `${item.foodName} added to ${activeCategory.replace('_', ' ')}` })
       setSearchQuery('')
       setSearchResults([])
-      loadEntries(selectedDate)
+      await loadEntries(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to add food entry' })
     }
@@ -127,7 +127,7 @@ export default function FoodTracker() {
       })
       addToast({ type: 'success', message: 'Custom food logged!' })
       setModalOpen(false)
-      loadEntries(selectedDate)
+      await loadEntries(selectedDate)
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to add custom food' })
     }

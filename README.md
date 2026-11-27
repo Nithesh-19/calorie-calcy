@@ -215,8 +215,8 @@ mvnw.cmd spring-boot:run
 # Linux / Mac:
 ./mvnw spring-boot:run
 ```
-Backend will start on `http://localhost:8080`.
-- H2 Console (if needed): `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/calorie_calcy`, User: `sa`, Password: empty)
+Backend will start on `http://localhost:8085`.
+- H2 Console (if needed): `http://localhost:8085/h2-console` (JDBC URL: `jdbc:h2:file:./data/calorie_calcy`, User: `sa`, Password: empty)
 - To connect to MySQL: set environment variables `SPRING_PROFILES_ACTIVE=mysql`, `DB_USERNAME=root`, `DB_PASSWORD=yourpassword`.
 
 ### Step 2: Run Frontend (React + Vite)
@@ -225,6 +225,11 @@ cd frontend
 npm run dev
 ```
 Frontend will start on `http://localhost:5173`. Open in your browser!
+
+### Quick Demo Credentials (Pre-Seeded)
+- **Email**: `athlete@caloriecalcy.com`
+- **Password**: `Password123!`
+*(Or click "Use Demo Credentials" directly on the login page to prefill!)*
 
 ### Step 3: Run Backend Tests
 ```bash

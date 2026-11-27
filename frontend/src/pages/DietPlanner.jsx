@@ -53,7 +53,7 @@ export default function DietPlanner() {
       setActivePlan(newPlan)
       setSelectedDay(1)
       addToast({ type: 'success', message: `${newPlan.name} generated successfully!` })
-      loadPlans()
+      await loadPlans()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to generate diet plan' })
     } finally {
@@ -74,7 +74,7 @@ export default function DietPlanner() {
     try {
       await fitnessService.deleteDietPlan(id)
       addToast({ type: 'success', message: 'Diet plan removed' })
-      loadPlans()
+      await loadPlans()
     } catch (err) {
       addToast({ type: 'error', message: 'Failed to delete plan' })
     }
