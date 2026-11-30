@@ -43,13 +43,34 @@ api.interceptors.response.use(
       }
     }
 
-    const message =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      error.message ||
-      'Something went wrong'
+    let message = 'Something went wrong'
+    const data = error.response?.data
 
-    return Promise.reject({ message, status: error.response?.status })
+    if (typeof data === 'string' && data.trim()) {
+      message = data
+    } else if (data && typeof data === 'object') {
+      if (typeof data.message === 'string' && data.message.trim()) {
+        message = data.message
+      } else if (typeof data.error === 'string' && data.error.trim()) {
+        message = data.error
+      } else if (data.message && typeof data.message === 'object') {
+        message = data.message.message || data.message.code || JSON.stringify(data.message)
+      } else if (data.error && typeof data.error === 'object') {
+        message = data.error.message || data.error.code || JSON.stringify(data.error)
+      } else if (data.code && typeof data.code === 'string') {
+        message = `${data.code}: ${data.message || 'Service unavailable'}`
+      } else {
+        message = JSON.stringify(data)
+      }
+    } else if (typeof error.message === 'string' && error.message.trim()) {
+      message = error.message
+    }
+
+    return Promise.reject({
+      message: String(message || 'Unable to connect to service. Please check your network or server status.'),
+      status: error.response?.status,
+      code: error.code || error.response?.data?.code,
+    })
   }
 )
 

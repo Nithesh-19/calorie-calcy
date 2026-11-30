@@ -38,9 +38,20 @@ export default function Login() {
         navigate('/dashboard')
       }
     } catch (err) {
-      const msg = err.message || 'Invalid email or password'
-      setError(msg)
-      addToast({ type: 'error', message: msg })
+      let msg = 'Invalid email or password'
+      if (typeof err === 'string') {
+        msg = err
+      } else if (typeof err?.message === 'string') {
+        msg = err.message
+      } else if (err?.message && typeof err.message === 'object') {
+        msg = err.message.message || err.message.code || JSON.stringify(err.message)
+      } else if (typeof err?.error === 'string') {
+        msg = err.error
+      } else if (err?.code) {
+        msg = `${err.code}: ${err.message || 'Authentication error'}`
+      }
+      setError(String(msg))
+      addToast({ type: 'error', message: String(msg) })
     } finally {
       setLoading(false)
     }
@@ -139,7 +150,7 @@ export default function Login() {
         {/* Error message */}
         {error && (
           <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-center font-medium animate-fadeIn">
-            {error}
+            {typeof error === 'string' ? error : (error?.message || error?.code || JSON.stringify(error))}
           </div>
         )}
 

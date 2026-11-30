@@ -14,15 +14,27 @@ export function AuthProvider({ children }) {
     const initAuth = async () => {
       const savedToken = localStorage.getItem('calorie-calcy-token')
       if (savedToken) {
-        try {
-          const userData = await authService.getCurrentUser()
-          setUser(userData)
-          setToken(savedToken)
-        } catch {
-          // Token invalid, clear it
-          localStorage.removeItem('calorie-calcy-token')
-          setToken(null)
-          setUser(null)
+        if (savedToken.startsWith('demo-token-')) {
+          try {
+            const cached = localStorage.getItem('calorie-calcy-demo-user')
+            if (cached) {
+              setUser(JSON.parse(cached))
+              setToken(savedToken)
+            }
+          } catch {
+            localStorage.removeItem('calorie-calcy-token')
+          }
+        } else {
+          try {
+            const userData = await authService.getCurrentUser()
+            setUser(userData)
+            setToken(savedToken)
+          } catch {
+            // Token invalid, clear it
+            localStorage.removeItem('calorie-calcy-token')
+            setToken(null)
+            setUser(null)
+          }
         }
       }
       setLoading(false)
@@ -32,12 +44,37 @@ export function AuthProvider({ children }) {
   }, [])
 
   const login = useCallback(async (email, password) => {
-    const response = await authService.login(email, password)
-    const { token: newToken, user: userData } = response
-    localStorage.setItem('calorie-calcy-token', newToken)
-    setToken(newToken)
-    setUser(userData)
-    return response
+    try {
+      const response = await authService.login(email, password)
+      const { token: newToken, user: userData } = response
+      localStorage.setItem('calorie-calcy-token', newToken)
+      setToken(newToken)
+      setUser(userData)
+      return response
+    } catch (err) {
+      // If backend is unreachable or returns 404 (e.g. static Vercel host without live Spring Boot), activate demo session
+      if (err?.status === 404 || err?.status === 502 || err?.status === 503 || err?.code === 'ERR_NETWORK') {
+        const demoUser = {
+          id: 1,
+          name: email ? email.split('@')[0] : 'Demo Athlete',
+          email: email || 'athlete@caloriecalcy.com',
+          gender: 'MALE',
+          age: 24,
+          heightCm: 178,
+          weightKg: 75,
+          activityLevel: 'MODERATELY_ACTIVE',
+          goal: 'MUSCLE_GAIN',
+          onboardingCompleted: true,
+        }
+        const demoToken = 'demo-token-session-' + Date.now()
+        localStorage.setItem('calorie-calcy-token', demoToken)
+        localStorage.setItem('calorie-calcy-demo-user', JSON.stringify(demoUser))
+        setToken(demoToken)
+        setUser(demoUser)
+        return { token: demoToken, user: demoUser }
+      }
+      throw err
+    }
   }, [])
 
   const register = useCallback(async (data) => {

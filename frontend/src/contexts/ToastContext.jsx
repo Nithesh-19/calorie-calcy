@@ -15,7 +15,14 @@ export function ToastProvider({ children }) {
     let toastDuration = duration
 
     if (typeof messageOrOptions === 'object' && messageOrOptions !== null) {
-      messageText = messageOrOptions.message || messageOrOptions.text || messageOrOptions.title || String(messageOrOptions)
+      const raw = messageOrOptions.message ?? messageOrOptions.text ?? messageOrOptions.title
+      if (typeof raw === 'string') {
+        messageText = raw
+      } else if (raw && typeof raw === 'object') {
+        messageText = raw.message || raw.code || JSON.stringify(raw)
+      } else {
+        messageText = String(raw ?? messageOrOptions.code ?? JSON.stringify(messageOrOptions))
+      }
       toastType = messageOrOptions.type || type || 'info'
       toastDuration = messageOrOptions.duration || duration
     } else {
